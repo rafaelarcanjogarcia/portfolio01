@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Portfólio pessoal de Rafael Arcanjo, desenvolvedor em formação. Conheça meus projetos, tecnologias e formas de contato.">
+    <meta name="theme-color" content="#050a18" id="theme-color-meta">
+    <title>Rafael Arcanjo | Desenvolvedor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('portfolio-theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Gradiente global SVG para ícones -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="icon-blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+            <linearGradient id="icon-blue-grad-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#93c5fd"/>
+                <stop offset="45%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <div class="background-scene" aria-hidden="true">
+        <div class="background-glow glow-1"></div>
+        <div class="background-glow glow-2"></div>
+        <div class="background-glow glow-3"></div>
+        <div class="background-grid"></div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#inicio" class="logo">&lt;rafael<span>.dev</span> /&gt;</a>
+
+            <div class="nav-actions">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio" data-nav="inicio">Início</a></li>
+                    <li><a href="#sobre" data-nav="sobre">Sobre</a></li>
+                    <li><a href="#tecnologias" data-nav="tecnologias">Tecnologias</a></li>
+                    <li><a href="#projetos" data-nav="projetos">Projetos</a></li>
+                    <li>
+                        <a href="https://wa.me/5519997920775?text=Ola%20Rafael%20!" target="_blank" rel="noopener noreferrer" class="nav-contact">
+                            Contato <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+                    <span class="theme-icon theme-icon-sun"><i data-lucide="sun"></i></span>
+                    <span class="theme-icon theme-icon-moon"><i data-lucide="moon"></i></span>
+                </button>
+
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero container" id="inicio">
+            <div class="hero-content reveal">
+                <span class="availability">
+                    <span class="status-dot"></span>
+                    Disponível para oportunidades
+                </span>
+
+                <p class="hero-intro">Olá, meu nome é</p>
+
+                <h1>Rafael <span class="gradient-text">Arcanjo</span><span class="accent-dot">.</span></h1>
+
+                <h2>Desenvolvedor em formação<span class="typing-cursor">|</span></h2>
+
+                <p class="hero-description">
+                    Transformando ideias em soluções através da tecnologia.
+                    Sempre aprendendo, explorando e construindo novos projetos.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projetos" class="btn btn-primary">
+                        Ver projetos <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                    <a href="https://wa.me/5519997920775?text=Ola%20Rafael%20!" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-whatsapp">
+                        <svg class="whatsapp-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/>
+                        </svg>
+                        Chamar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- 3 ícones iniciais: GitHub, LinkedIn, Instagram -->
+                <div class="social-links" aria-label="Redes sociais">
+                    <a href="https://github.com/rafaelarcanjogarcia" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Rafael Arcanjo" title="GitHub">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="hero-gh-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" fill="url(#hero-gh-grad)"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/rafael-arcanjo-01740735a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Rafael Arcanjo" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="hero-li-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2V9Zm2-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" stroke="url(#hero-li-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="url(#hero-li-grad)" fill-opacity="0.16"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/garciarafael__/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rafael Arcanjo" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="hero-ig-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#hero-ig-grad)" stroke-width="2" fill="url(#hero-ig-grad)" fill-opacity="0.14"/>
+                            <circle cx="12" cy="12" r="4.2" stroke="url(#hero-ig-grad)" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.2" fill="url(#hero-ig-grad)"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Destaques rápidos -->
+                <div class="mobile-quick-highlights" aria-label="Resumo rápido">
+                    <div class="quick-pill">
+                        <i data-lucide="code-2"></i>
+                        <span>Java • Python • Web</span>
+                    </div>
+                    <div class="quick-pill">
+                        <i data-lucide="zap"></i>
+                        <span>+3 Projetos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="tilt-scene">
+                    <div class="code-window" data-tilt data-tilt-max="10">
+                        <div class="tilt-glare"></div>
+                        <div class="window-header">
+                            <div class="window-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="window-filename">developer.js</span>
+                        </div>
+
+                        <div class="code-content">
+                            <p><span class="code-keyword">const</span> developer = {</p>
+                            <p class="indent">name: <span class="code-green">'Rafael Arcanjo'</span>,</p>
+                            <p class="indent">role: <span class="code-green">'Developer'</span>,</p>
+                            <p class="indent">learning: [</p>
+                            <p class="indent-2"><span class="code-orange">'Java'</span>,</p>
+                            <p class="indent-2"><span class="code-orange">'Python'</span>,</p>
+                            <p class="indent-2"><span class="code-orange">'MySQL'</span></p>
+                            <p class="indent">],</p>
+                            <p class="indent">focus: <span class="code-green">'Building things'</span></p>
+                            <p>};</p>
+                            <br>
+                            <p><span class="code-keyword">return</span> <span class="code-blue">developer</span>;</p>
+                        </div>
+
+                        <div class="window-footer">
+                            <span><i data-lucide="code-2"></i> Sempre evoluindo</span>
+                            <span>UTF-8</span>
+                        </div>
+
+                        <div class="floating-chip chip-top" aria-hidden="true">
+                            <i data-lucide="sparkles"></i> Clean Code
+                        </div>
+                        <div class="floating-chip chip-bottom" aria-hidden="true">
+                            <i data-lucide="layers"></i> Full Stack Journey
+                        </div>
+                    </div>
+                    <div class="visual-decoration" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section class="section container" id="sobre">
+            <div class="section-heading reveal">
+                <span class="section-label">01 / SOBRE MIM</span>
+                <h2>Conheça um pouco <span class="gradient-text">da minha trajetória.</span></h2>
+            </div>
+
+            <div class="about-content reveal">
+                <div class="about-text">
+                    <p>
+                        Sou estudante de Desenvolvimento de Sistemas e tenho
+                        interesse em tecnologia, programação e desenvolvimento
+                        de software.
+                    </p>
+
+                    <p>
+                        Estou construindo minha trajetória na área de TI,
+                        desenvolvendo projetos práticos e aprimorando meus
+                        conhecimentos em diferentes tecnologias.
+                    </p>
+
+                    <p>
+                        Acredito que cada projeto é uma oportunidade de aprender,
+                        evoluir e transformar conhecimento em soluções reais.
+                    </p>
+                </div>
+
+                <div class="about-card" data-tilt data-tilt-max="8">
+                    <div class="tilt-glare"></div>
+                    <div class="about-icon-badge">
+                        <i data-lucide="terminal"></i>
+                    </div>
+                    <h3>Aprender fazendo.</h3>
+                    <p>Conhecimento, prática e evolução constante.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECNOLOGIAS -->
+        <section class="section container" id="tecnologias">
+            <div class="section-heading reveal">
+                <span class="section-label">02 / TECNOLOGIAS</span>
+                <h2>Ferramentas que fazem parte <span class="gradient-text">da minha jornada.</span></h2>
+                <p>Algumas das tecnologias com as quais estudo e desenvolvo projetos.</p>
+            </div>
+
+            <div class="tech-grid reveal">
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #2563eb; --tech-accent-2: #38bdf8;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-java" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#60A5FA"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M18 11C18 8.5 21 7 21 5M24 11C24 8.5 27 7 27 5M30 11C30 8.5 33 7 33 5" stroke="url(#grad-java)" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M12 17H33V27C33 32.5228 28.5228 37 23 37H22C16.4772 37 12 32.5228 12 27V17Z" fill="url(#grad-java)" fill-opacity="0.2" stroke="url(#grad-java)" stroke-width="2.4" stroke-linejoin="round"/>
+                            <path d="M33 19H35.5C38.2614 19 40.5 21.2386 40.5 24C40.5 26.7614 38.2614 29 35.5 29H33" stroke="url(#grad-java)" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M10 41H36" stroke="url(#grad-java)" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p>Java</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #38bdf8; --tech-accent-2: #2563eb;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-py-top" x1="10" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#60A5FA"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                                <linearGradient id="grad-py-bot" x1="20" y1="20" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8"/>
+                                    <stop offset="1" stop-color="#0284C7"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M23.5 8C17.5 8 18 10.7 18 10.7V14H24V15.5H14.5C11 15.5 8 18.2 8 23.5C8 28.8 10.6 30.8 14 30.8H16.5V26.5C16.5 23 19.3 20.2 22.8 20.2H29C31.5 20.2 33.5 18.2 33.5 15.7V11.2C33.5 8.8 30.5 8 23.5 8Z" fill="url(#grad-py-top)" fill-opacity="0.22" stroke="url(#grad-py-top)" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M24.5 40C30.5 40 30 37.3 30 37.3V34H24V32.5H33.5C37 32.5 40 29.8 40 24.5C40 19.2 37.4 17.2 34 17.2H31.5V21.5C31.5 25 28.7 27.8 25.2 27.8H19C16.5 27.8 14.5 29.8 14.5 32.3V36.8C14.5 39.2 17.5 40 24.5 40Z" fill="url(#grad-py-bot)" fill-opacity="0.22" stroke="url(#grad-py-bot)" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="20.5" cy="11.5" r="1.5" fill="#60A5FA"/>
+                            <circle cx="27.5" cy="36.5" r="1.5" fill="#38BDF8"/>
+                        </svg>
+                    </div>
+                    <p>Python</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #06b6d4; --tech-accent-2: #2563eb;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-mysql" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#22D3EE"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="24" cy="13" rx="13" ry="5" fill="url(#grad-mysql)" fill-opacity="0.24" stroke="url(#grad-mysql)" stroke-width="2.3"/>
+                            <path d="M11 13V24C11 26.7614 16.8203 29 24 29C31.1797 29 37 26.7614 37 24V13" stroke="url(#grad-mysql)" stroke-width="2.3"/>
+                            <path d="M11 24V35C11 37.7614 16.8203 40 24 40C31.1797 40 37 37.7614 37 35V24" fill="url(#grad-mysql)" fill-opacity="0.1" stroke="url(#grad-mysql)" stroke-width="2.3"/>
+                        </svg>
+                    </div>
+                    <p>MySQL</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #3b82f6; --tech-accent-2: #06b6d4;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-html" x1="10" y1="8" x2="38" y2="41" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#60A5FA"/>
+                                    <stop offset="1" stop-color="#0284C7"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M10 8H38L35.4 36.5L24 40L12.6 36.5L10 8Z" fill="url(#grad-html)" fill-opacity="0.18" stroke="url(#grad-html)" stroke-width="2.3" stroke-linejoin="round"/>
+                            <path d="M31 15H17L17.7 22.5H30.2L29.3 31.5L24 33.2L18.7 31.5L18.3 27.5" stroke="url(#grad-html)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p>HTML5</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #0ea5e9; --tech-accent-2: #1d4ed8;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-css" x1="10" y1="8" x2="38" y2="41" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M10 8H38L35.4 36.5L24 40L12.6 36.5L10 8Z" fill="url(#grad-css)" fill-opacity="0.18" stroke="url(#grad-css)" stroke-width="2.3" stroke-linejoin="round"/>
+                            <path d="M17 15H31L23.5 22.5H30.3L29.3 31.5L24 33.2L18.7 31.5L18.3 27.5" stroke="url(#grad-css)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p>CSS3</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #38bdf8; --tech-accent-2: #0066ff;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-js" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#7DD3FC"/>
+                                    <stop offset="1" stop-color="#2563EB"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="9" y="9" width="30" height="30" rx="7" fill="url(#grad-js)" fill-opacity="0.18" stroke="url(#grad-js)" stroke-width="2.3"/>
+                            <path d="M22 21V30.5C22 32.5 20.7 33.8 18.8 33.8C17.4 33.8 16.4 33.1 15.8 32" stroke="url(#grad-js)" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M32.5 22.5C31.8 21.4 30.6 20.8 29.2 20.8C27.2 20.8 26 21.9 26 23.4C26 25.1 27.4 25.8 29.4 26.6C31.5 27.4 33 28.3 33 30.5C33 32.5 31.4 33.8 29.1 33.8C27.2 33.8 25.7 32.9 25 31.5" stroke="url(#grad-js)" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p>JavaScript</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #2563eb; --tech-accent-2: #0ea5e9;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-git" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#60A5FA"/>
+                                    <stop offset="1" stop-color="#0284C7"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="24" y="6.5" width="24.7" height="24.7" rx="4.5" transform="rotate(45 24 6.5)" fill="url(#grad-git)" fill-opacity="0.18" stroke="url(#grad-git)" stroke-width="2.2"/>
+                            <circle cx="24" cy="18" r="2.7" stroke="url(#grad-git)" stroke-width="2.2"/>
+                            <circle cx="24" cy="30.5" r="2.7" stroke="url(#grad-git)" stroke-width="2.2"/>
+                            <circle cx="30.5" cy="24" r="2.7" stroke="url(#grad-git)" stroke-width="2.2"/>
+                            <path d="M18 12L22 16M24 20.7V27.8M26 20L28.5 22.3" stroke="url(#grad-git)" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p>Git</p>
+                </div>
+
+                <div class="tech-card" data-tilt data-tilt-max="12" style="--tech-accent: #3b82f6; --tech-accent-2: #1d4ed8;">
+                    <div class="tilt-glare"></div>
+                    <div class="tech-icon-3d" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad-github" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#93C5FD"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M24 8C15.16 8 8 15.16 8 24C8 31.08 12.58 37.06 18.94 39.18C19.74 39.32 20.04 38.84 20.04 38.42C20.04 38.04 20.02 36.78 20.02 35.44C16 36.18 14.96 34.46 14.64 33.56C14.46 33.1 13.68 31.68 13 31.3C12.44 31 11.64 30.26 12.98 30.24C14.24 30.22 15.14 31.4 15.44 31.88C16.88 34.3 19.18 33.62 20.1 33.2C20.24 32.16 20.66 31.46 21.12 31.06C17.56 30.66 13.84 29.28 13.84 23.16C13.84 21.42 14.46 19.98 15.48 18.86C15.32 18.46 14.76 16.82 15.64 14.62C15.64 14.62 16.98 14.2 20.04 16.26C21.32 15.9 22.68 15.72 24.04 15.72C25.4 15.72 26.76 15.9 28.04 16.26C31.1 14.18 32.44 14.62 32.44 14.62C33.32 16.82 32.76 18.46 32.6 18.86C33.62 19.98 34.24 21.4 34.24 23.16C34.24 29.3 30.5 30.66 26.94 31.06C27.52 31.56 28.02 32.52 28.02 34.02C28.02 36.16 28 37.88 28 38.42C28 38.84 28.3 39.34 29.1 39.18C35.42 37.06 40 31.06 40 24C40 15.16 32.84 8 24 8Z" fill="url(#grad-github)" fill-opacity="0.22" stroke="url(#grad-github)" stroke-width="2.1" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p>GitHub</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="section container" id="projetos">
+            <div class="section-heading reveal">
+                <span class="section-label">03 / PROJETOS</span>
+                <h2>Algumas coisas que <span class="gradient-text">estou construindo.</span></h2>
+                <p>Projetos práticos que representam minha evolução na programação.</p>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+
+                <article class="project-card reveal" data-tilt data-tilt-max="8">
+                    <div class="tilt-glare"></div>
+                    <div class="project-top">
+                        <div class="project-icon-box">
+                            <i data-lucide="folder-code"></i>
+                        </div>
+                        <span class="project-number">01</span>
+                    </div>
+
+                    <h3>FarmaSys</h3>
+                    <p>
+                        Sistema de gerenciamento de farmácia desenvolvido
+                        para organizar operações e informações comerciais.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Java</span>
+                        <span>Spring Boot</span>
+                        <span>MySQL</span>
+                    </div>
+
+                    <a href="https://github.com/rafaelarcanjogarcia/farmasys" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Ver repositório <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </article>
+
+                <article class="project-card reveal" data-tilt data-tilt-max="8">
+                    <div class="tilt-glare"></div>
+                    <div class="project-top">
+                        <div class="project-icon-box">
+                            <i data-lucide="compass"></i>
+                        </div>
+                        <span class="project-number">02</span>
+                    </div>
+
+                    <h3>MPS Falcon Field</h3>
+                    <p>
+                        Página desenvolvida para apresentar o projeto MPS Falcon Field
+                        com visual moderno, navegação clara e experiência responsiva.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://github.com/rafaelarcanjogarcia/mps-falcon-fiedpage" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Ver repositório <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </article>
+
+                <article class="project-card reveal" data-tilt data-tilt-max="8">
+                    <div class="tilt-glare"></div>
+                    <div class="project-top">
+                        <div class="project-icon-box">
+                            <i data-lucide="monitor"></i>
+                        </div>
+                        <span class="project-number">03</span>
+                    </div>
+
+                    <h3>Portfólio pessoal</h3>
+                    <p>
+                        Site desenvolvido para apresentar minha trajetória,
+                        tecnologias, projetos e contatos profissionais.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="#inicio" class="project-link">
+                        Você está aqui <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- Indicadores de deslize para mobile -->
+            <div class="carousel-dots" id="projects-dots" aria-hidden="true">
+                <button type="button" class="carousel-dot active" data-slide="0" aria-label="Projeto 1"></button>
+                <button type="button" class="carousel-dot" data-slide="1" aria-label="Projeto 2"></button>
+                <button type="button" class="carousel-dot" data-slide="2" aria-label="Projeto 3"></button>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="section container contact-section" id="contato">
+            <div class="contact-box reveal">
+                <span class="section-label">04 / CONTATO</span>
+                <h2>Vamos construir <span class="gradient-text">algo juntos?</span></h2>
+                <p>
+                    Estou aberto a oportunidades, conexões e novos desafios
+                    na área de tecnologia.
+                </p>
+
+                <div class="contact-actions">
+                    <a href="https://wa.me/5519997920775?text=Ola%20Rafael%20!" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-whatsapp-cta">
+                        <svg class="whatsapp-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/>
+                        </svg>
+                        Conversar no WhatsApp
+                    </a>
+
+                    <button type="button" class="btn btn-secondary" id="copy-phone-btn" data-phone="(19) 99792-0775">
+                        <i data-lucide="copy"></i> Copiar número
+                    </button>
+                </div>
+
+                <div class="contact-socials">
+                    <a href="https://github.com/rafaelarcanjogarcia" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="contact-gh-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" fill="url(#contact-gh-grad)"/>
+                        </svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/rafael-arcanjo-01740735a/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="contact-li-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2V9Zm2-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" stroke="url(#contact-li-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="url(#contact-li-grad)" fill-opacity="0.16"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/garciarafael__/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="contact-ig-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#contact-ig-grad)" stroke-width="2" fill="url(#contact-ig-grad)" fill-opacity="0.14"/>
+                            <circle cx="12" cy="12" r="4.2" stroke="url(#contact-ig-grad)" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.2" fill="url(#contact-ig-grad)"/>
+                        </svg>
+                        Instagram
+                    </a>
+                    <a href="https://wa.me/5519997920775?text=Ola%20Rafael%20!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (19) 99792-0775">
+                        <svg class="whatsapp-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="contact-wa-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="url(#contact-wa-grad)"/>
+                        </svg>
+                        (19) 99792-0775
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Desenvolvido por <span class="gradient-text">Rafael Arcanjo</span> © <span id="year"></span></p>
+        <p>Construindo o futuro, uma linha de código por vez.</p>
+    </footer>
+
+    <!-- Dock inferior flutuante para navegação rápida no mobile -->
+    <nav class="mobile-dock" aria-label="Navegação rápida mobile">
+        <a href="#inicio" class="dock-item active" data-nav="inicio">
+            <i data-lucide="home"></i>
+            <span>Início</span>
+        </a>
+        <a href="#tecnologias" class="dock-item" data-nav="tecnologias">
+            <i data-lucide="cpu"></i>
+            <span>Tech</span>
+        </a>
+        <a href="#projetos" class="dock-item" data-nav="projetos">
+            <i data-lucide="folder-git-2"></i>
+            <span>Projetos</span>
+        </a>
+        <a href="https://wa.me/5519997920775?text=Ola%20Rafael%20!" target="_blank" rel="noopener noreferrer" class="dock-item dock-whatsapp">
+            <svg class="whatsapp-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/>
+            </svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Toast de feedback (cópia de número) -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i data-lucide="check-circle-2"></i>
+        <span id="toast-text">Número copiado!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
